@@ -1,0 +1,89 @@
+=== GitHub Actions runner ===
+date_utc: 2026-12-06T11:38:12+00:00
+runner_name: GitHub Actions 1000001904
+runner_os: Linux
+runner_arch: X64
+runner_environment: github-hosted
+github_runner_image: ubuntu26
+
+=== system ===
+Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+kernel: 7.0.0-1020-azure
+architecture: x86_64
+logical_cpus: 4
+online_cpus: 4
+cpu_model: AMD EPYC 9V45 96-Core Processor
+cpu_family: 26
+cpu_model_id: 2
+cpu_stepping: 1
+cpu_mhz: 4409.700
+ram: 15Gi
+ram_bytes: 16759431168
+cache:
+CPU(s):                                  4
+L1d cache:                               96 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                2 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+
+=== compiler ===
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+
+=== cpu flags ===
+fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm avx512_vp2intersect
+
+=== benchmark binary ===
+compiler_flags: Release / CMake / -O2
+
+=== bench_rb ===
+rb single-threaded full cycle benchmark
+(1 cycle = acquire + publish + consume + release)
+-------------------------------------------------
+
+system:
+  kernel       : Linux 7.0.0-1020-azure x86_64
+  logical CPUs : 4
+  CPU          : AMD EPYC 9V45 96-Core Processor
+  CPU flags    : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx5
+  RAM          : 15983 MiB
+  compiler     : 15.2.0
+  C standard   : C201112
+  optimization : benchmark target is normally built with -O2
+  sizeof(void*) : 8 bytes
+
+
+capacity=64:
+  slot=64     cap=64       132.24 M cycles/s  (   7.56 ns / cycle)
+  slot=256    cap=64       132.81 M cycles/s  (   7.53 ns / cycle)
+  slot=2048   cap=64       130.20 M cycles/s  (   7.68 ns / cycle)
+  slot=8192   cap=64       133.19 M cycles/s  (   7.51 ns / cycle)
+
+capacity=1024:
+  slot=64     cap=1024     135.75 M cycles/s  (   7.37 ns / cycle)
+  slot=256    cap=1024     136.14 M cycles/s  (   7.35 ns / cycle)
+  slot=2048   cap=1024     134.47 M cycles/s  (   7.44 ns / cycle)
+  slot=8192   cap=1024     133.71 M cycles/s  (   7.48 ns / cycle)
+
+=== bench_rb_random ===
+rb random-data benchmark
+(payloads written from a 1 MB PRNG pool, per-item checksum)
+seed = 0x2b61c149a298bf49
+-----------------------------------------------------------
+
+fixed-size payloads (slot=2048):
+  slot=2048  cap=64    payload=16        78.05 M items/s   1190.98 MB/s   (chk=4d0000b6)
+  slot=2048  cap=64    payload=256       75.70 M items/s  18482.42 MB/s   (chk=b200002d)
+  slot=2048  cap=64    payload=1024      35.45 M items/s  34618.04 MB/s   (chk=40000015)
+  slot=2048  cap=64    payload=2044      26.21 M items/s  51086.56 MB/s   (chk=7c0000ef)
+  slot=8192  cap=1024  payload=4096      13.42 M items/s  52407.86 MB/s   (chk=2700000a)
+
+variable-size payloads (slot=2048, WS-like):
+  slot=2048  cap=64    len=[16..128] avg=72     74.02 M items/s   5083.76 MB/s   (chk=0000005a)
+  slot=2048  cap=64    len=[128..1024] avg=576     53.39 M items/s  29310.23 MB/s   (chk=00000010)
+  slot=2048  cap=64    len=[256..2044] avg=1149     40.86 M items/s  44787.77 MB/s   (chk=000000ca)
+
+variable-size payloads (slot=8192, larger frames):
+  slot=8192  cap=64    len=[512..4096] avg=2303     22.68 M items/s  49819.31 MB/s   (chk=0000001b)
+  slot=8192  cap=64    len=[2048..8192] avg=5122     10.91 M items/s  53279.79 MB/s   (chk=000000e3)
